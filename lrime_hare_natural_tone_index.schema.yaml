@@ -1,5 +1,5 @@
 schema:
-  schema_id: lrime_natural_tone_index
+  schema_id: lrime_hare_natural_tone_index
   name: 自然码带调索引
   version: 1.0.0-beta.1
 speller:
@@ -38,5 +38,5 @@ speller:
   - derive/[1-5]$//
   - xlit|12345|=6347|
 translator:
-  dictionary: terra_pinyin
-  prism: lrime_natural_tone_index
+  dictionary: lrime_hare_terra
+  prism: lrime_hare_natural_tone_index

@@ -1,0 +1,137 @@
+schema:
+  schema_id: kagiroi
+  name: カギロイ
+  version: '20250717'
+  author:
+  - kuroame
+  description: 'スマートな日本語入力。
+
+    '
+  dependencies:
+  - kagiroi_romaji
+  - kagiroi_kanji
+  - kagiroi_ansikana
+  - kagiroi_szromaji
+  - kagiroi_matrix
+switches:
+- name: ascii_mode
+  reset: 0
+  states:
+  - あ
+  - 英字
+- options:
+  - hiragana
+  - katakana
+  - hw_katakana
+  reset: 0
+  states:
+  - ひらがな
+  - カタカナ
+  - ｶﾀｶﾅ
+- name: full_shape
+  states:
+  - 半角
+  - 全角
+- name: ascii_punct
+  states:
+  - 。，
+  - ．，
+- name: emoji
+  states:
+  - 🈚
+  - 🈶
+engine:
+  processors:
+  - ascii_composer
+  - recognizer
+  - key_binder
+  - lua_processor@*kagiroi/kagiroi_kana_speller
+  - speller
+  - punctuator
+  - selector
+  - navigator
+  - express_editor
+  segmentors:
+  - ascii_segmentor
+  - matcher
+  - abc_segmentor
+  - punct_segmentor
+  - fallback_segmentor
+  translators:
+  - punct_translator
+  - table_translator@custom_phrase
+  - lua_translator@*kagiroi/kagiroi_translator
+  filters:
+  - simplifier@emoji
+  - uniquifier
+speller:
+  __include: kagiroi:/alphabet/3_dan_hira
+translator:
+  dictionary: kagiroi
+  enable_user_dict: true
+  enable_sentence: false
+  enable_completion: false
+  tag: kagiroi
+custom_phrase:
+  dictionary: ''
+  user_dict: kagiroi_custom_phrases
+  db_class: stabledb
+  enable_completion: false
+  enable_sentence: false
+punctuator:
+  __patch:
+  - kagiroi:/punct/3_dan
+recognizer:
+  import_preset: default
+  patterns:
+    moran: ^C[a-z]*$
+    mungyeong: ^K(?:(?:(?:\xEA[\xB0-\xBF]|\xEB[\x80-\xBF]|\xEC[\x80-\xBF]|\xED[\x80-\x9D])[\x80-\xBF]|\xED\x9E[\x80-\xA3]|\xE3\x84[\xB1-\xBF]|\xE3\x85[\x80-\xA3])|[a-zA-Z])*$
+abc_segmentor:
+  extra_tags:
+  - kagiroi
+editor:
+  bindings:
+    Return: commit_script_text
+key_binder:
+  import_preset: default
+  bindings:
+    __patch:
+    - kagiroi:/key_bindings/paging_with_minus_equal
+    - kagiroi:/key_bindings/kagiroi_switches
+emoji:
+  opencc_config: kagiroi_emoji.json
+  option_name: emoji
+  tips: none
+kagiroi_kanji:
+  dictionary: kagiroi_kanji
+mungyeong:
+  dictionary: mungyeong.extended
+  target: kagiroi_kanji
+  prefix: K
+  tag: mungyeong
+  tips: 〔문경〕
+  layout: dubeolsik
+  preedit_format:
+  - xform/^K//
+  auto_space: false
+moran:
+  dictionary: moran.chars
+  target: kagiroi_kanji
+  prefix: C
+  tips: 〔魔然〕
+  tag: moran
+  preedit_format:
+  - xform/^C//
+kagiroi:
+  layout: romaji
+  speller:
+    __include: kagiroi:/alphabet/3_dan
+  translator:
+    sentence:
+      size: 2
+      allow_table_word: false
+    input_mapping:
+    - xform/^(.*)n$/$1ん$/
+  gikun:
+    enable: true
+    delimiter: ;

@@ -73,6 +73,18 @@ function M.func(input, seg, env)
       yield_lex(lex)
     end
   end
+  -- Preserve the user's historical Japanese wordlist and live Japanese UserDB,
+  -- but do not call the old public nihongo-r dictionary.
+  local history = iter(env.jp_history, input, seg)
+  for _ = 1, 12 do
+    local c = history()
+    if not c then break end
+    if c._end == seg._end and not seen[c.text] then
+      seen[c.text] = true
+      if c.comment == "" then c.comment = kana or "日" end
+      yield(c)
+    end
+  end
   if kana and not seen[kana] then
     yield(Candidate("kagiroi", seg.start, seg._end, kana, "かな"))
   end

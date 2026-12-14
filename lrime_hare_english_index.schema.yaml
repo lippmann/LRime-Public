@@ -1,0 +1,8 @@
+schema:
+  schema_id: lrime_hare_english_index
+  name: LRime English index
+speller:
+  alphabet: abcdefghijklmnopqrstuvwxyz
+translator:
+  dictionary: lrime_hare_english
+  prism: lrime_hare_english_index

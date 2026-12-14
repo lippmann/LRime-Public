@@ -1,6 +1,6 @@
 schema:
-  schema_id: lrime_jyut_index
-  name: lrime_jyut_index
+  schema_id: lrime_hare_yue_index
+  name: lrime_hare_yue_index
   version: 1.0.0-beta.1
 speller:
   alphabet: abcdefghijklmnopqrstuvwxyz!@#$%^
@@ -8,5 +8,5 @@ speller:
   - derive/\d$//
   - xlit|123456|!@#$%^|
 translator:
-  dictionary: jyut6ping3
-  prism: lrime_jyut_index
+  dictionary: lrime_hare_yue
+  prism: lrime_hare_yue_index

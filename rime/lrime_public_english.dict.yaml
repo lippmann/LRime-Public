@@ -1,7 +1,0 @@
----
-name: lrime_public_english
-version: '2026.12.15'
-sort: by_weight
-import_tables:
-  - en_dicts/en
-...

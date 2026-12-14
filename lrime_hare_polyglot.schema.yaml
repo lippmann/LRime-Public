@@ -1,0 +1,268 @@
+customization: 1643915550
+engine:
+  filters:
+  - simplifier
+  - uniquifier
+  processors:
+  - ascii_composer
+  - lua_processor@*lrime_es_symbols
+  - lua_processor@*lrime_tone_guard
+  - recognizer
+  - key_binder
+  - selector
+  - speller
+  - punctuator
+  - navigator
+  - express_editor
+  segmentors:
+  - ascii_segmentor
+  - matcher
+  - abc_segmentor
+  - punct_segmentor
+  - fallback_segmentor
+  translators:
+  - punct_translator
+  - reverse_lookup_translator
+  - lua_translator@*lrime_parallel
+english:
+  dictionary: lrime_hare_english
+  enable_completion: true
+  enable_sentence: false
+  prism: lrime_hare_english_index
+punctuator:
+  import_preset: default
+recognizer:
+  import_preset: default
+  patterns:
+    reverse_lookup: '`[a-z]*''?$'
+reverse_lookup:
+  comment_format:
+  - xform/([nl])v/$1ü/
+  dictionary: lrime_hare_stroke
+  enable_completion: true
+  preedit_format:
+  - xlit/hspnz/一丨丿丶乙/
+  prefix: '`'
+  suffix: ''''
+  tips: 〔筆畫〕
+schema:
+  schema_id: lrime_hare_polyglot
+  name: LRime 多音 · 紫毫无注音
+  version: 2.1.0-hare.6-no-zhuyin
+  dependencies:
+  - lrime_hare_yue_index
+  - lrime_hare_stroke
+  - lrime_hare_english_index
+  - kagiroi
+  - lrime_hare_natural_tone_index
+  - kagiroi_romaji
+  - kagiroi_kanji
+  - kagiroi_ansikana
+  - kagiroi_szromaji
+  - kagiroi_matrix
+speller:
+  algebra:
+  - erase/^xx$/
+  - derive/^([jqxy])u$/$1v/
+  - derive/^([aoe])([ioun])$/$1$1$2/
+  - xform/^([aoe])(ng)?$/$1$1$2/
+  - xform/iu$/Q/
+  - xform/[iu]a$/W/
+  - xform/[uv]an$/R/
+  - xform/[uv]e$/T/
+  - xform/ing$|uai$/Y/
+  - xform/^sh/U/
+  - xform/^ch/I/
+  - xform/^zh/V/
+  - xform/uo$/O/
+  - xform/[uv]n$/P/
+  - xform/i?ong$/S/
+  - xform/[iu]ang$/D/
+  - xform/(.)en$/$1F/
+  - xform/(.)eng$/$1G/
+  - xform/(.)ang$/$1H/
+  - xform/ian$/M/
+  - xform/(.)an$/$1J/
+  - xform/iao$/C/
+  - xform/(.)ao$/$1K/
+  - xform/(.)ai$/$1L/
+  - xform/(.)ei$/$1Z/
+  - xform/ie$/X/
+  - xform/ui$/V/
+  - xform/(.)ou$/$1B/
+  - xform/in$/N/
+  - xlit/QWRTYUIOPSDFGHMJCKLZXVBN/qwrtyuiopsdfghmjcklzxvbn/
+  alphabet: qazwsxedcrfvtgbyhnujmikolp=6347!@#$%^
+  delimiter: ' '''
+  initials: abcdefghijklmnopqrstuvwxyz
+  finals: =6347!@#$%^
+switches:
+- name: ascii_mode
+  reset: 0
+  states:
+  - 中文
+  - 西文
+- name: full_shape
+  states:
+  - 半角
+  - 全角
+- name: simplification
+  states:
+  - 繁體
+  - 简体
+  reset: 1
+- name: ascii_punct
+  states:
+  - 。，
+  - ．，
+- name: lrime_neighbor
+  reset: 1
+  states:
+  - 误触提示关
+  - 误触提示开
+translator:
+  spelling_hints: 64
+  always_show_comments: true
+  comment_format:
+  - xform/[1-5](?= |$)//
+  - xform/(?<!\S)([aoe])(ng)?(?= |$)/$1$1$2/
+  - xform/iu(?= |$)/Q/
+  - xform/[iu]a(?= |$)/W/
+  - xform/[uv]an(?= |$)/R/
+  - xform/[uv]e(?= |$)/T/
+  - xform/ing(?= |$)|uai(?= |$)/Y/
+  - xform/(?<!\S)sh/U/
+  - xform/(?<!\S)ch/I/
+  - xform/(?<!\S)zh/V/
+  - xform/uo(?= |$)/O/
+  - xform/[uv]n(?= |$)/P/
+  - xform/i?ong(?= |$)/S/
+  - xform/[iu]ang(?= |$)/D/
+  - xform/(\S)en(?= |$)/$1F/
+  - xform/(\S)eng(?= |$)/$1G/
+  - xform/(\S)ang(?= |$)/$1H/
+  - xform/ian(?= |$)/M/
+  - xform/(\S)an(?= |$)/$1J/
+  - xform/iao(?= |$)/C/
+  - xform/(\S)ao(?= |$)/$1K/
+  - xform/(\S)ai(?= |$)/$1L/
+  - xform/(\S)ei(?= |$)/$1Z/
+  - xform/ie(?= |$)/X/
+  - xform/ui(?= |$)/V/
+  - xform/(\S)ou(?= |$)/$1B/
+  - xform/in(?= |$)/N/
+  - xlit/QWRTYUIOPSDFGHMJCKLZXVBN/qwrtyuiopsdfghmjcklzxvbn/
+  - xform/ //
+  dictionary: lrime_hare_mandarin
+  preedit_format: {}
+  prism: lrime_hare_polyglot
+jyut:
+  dictionary: lrime_hare_yue
+  prism: lrime_hare_yue_index
+  enable_user_dict: true
+  initial_quality: 0.0
+  spelling_hints: 24
+  always_show_comments: true
+  max_sentences: 0
+  preedit_format:
+  - xlit|!@#$%^|123456|
+  user_dict: lrime_hare_jyut_learning
+menu:
+  alternative_select_keys: ''
+  page_size: 5
+simplifier:
+  option_name: simplification
+  opencc_config: t2s.json
+  excluded_types:
+  - lrime_japanese
+  inherit_comment: true
+key_binder:
+  bindings:
+  - when: has_menu
+    accept: Tab
+    send: Down
+  - when: has_menu
+    accept: comma
+    send: Page_Up
+  - when: has_menu
+    accept: period
+    send: Page_Down
+natural_tone:
+  spelling_hints: 64
+  always_show_comments: true
+  comment_format:
+  - xform/[1-5](?= |$)//
+  - xform/(?<!\S)([aoe])(ng)?(?= |$)/$1$1$2/
+  - xform/iu(?= |$)/Q/
+  - xform/[iu]a(?= |$)/W/
+  - xform/[uv]an(?= |$)/R/
+  - xform/[uv]e(?= |$)/T/
+  - xform/ing(?= |$)|uai(?= |$)/Y/
+  - xform/(?<!\S)sh/U/
+  - xform/(?<!\S)ch/I/
+  - xform/(?<!\S)zh/V/
+  - xform/uo(?= |$)/O/
+  - xform/[uv]n(?= |$)/P/
+  - xform/i?ong(?= |$)/S/
+  - xform/[iu]ang(?= |$)/D/
+  - xform/(\S)en(?= |$)/$1F/
+  - xform/(\S)eng(?= |$)/$1G/
+  - xform/(\S)ang(?= |$)/$1H/
+  - xform/ian(?= |$)/M/
+  - xform/(\S)an(?= |$)/$1J/
+  - xform/iao(?= |$)/C/
+  - xform/(\S)ao(?= |$)/$1K/
+  - xform/(\S)ai(?= |$)/$1L/
+  - xform/(\S)ei(?= |$)/$1Z/
+  - xform/ie(?= |$)/X/
+  - xform/ui(?= |$)/V/
+  - xform/(\S)ou(?= |$)/$1B/
+  - xform/in(?= |$)/N/
+  - xlit/QWRTYUIOPSDFGHMJCKLZXVBN/qwrtyuiopsdfghmjcklzxvbn/
+  - xform/ //
+  dictionary: lrime_hare_terra
+  prism: lrime_hare_natural_tone_index
+  enable_user_dict: true
+  max_sentences: 0
+  enable_completion: false
+  preedit_format:
+  - xlit|=6347|ˉˊˇˋ˙|
+neighbor_natural:
+  spelling_hints: 64
+  always_show_comments: true
+  comment_format:
+  - xform/[1-5](?= |$)//
+  - xform/(?<!\S)([aoe])(ng)?(?= |$)/$1$1$2/
+  - xform/iu(?= |$)/Q/
+  - xform/[iu]a(?= |$)/W/
+  - xform/[uv]an(?= |$)/R/
+  - xform/[uv]e(?= |$)/T/
+  - xform/ing(?= |$)|uai(?= |$)/Y/
+  - xform/(?<!\S)sh/U/
+  - xform/(?<!\S)ch/I/
+  - xform/(?<!\S)zh/V/
+  - xform/uo(?= |$)/O/
+  - xform/[uv]n(?= |$)/P/
+  - xform/i?ong(?= |$)/S/
+  - xform/[iu]ang(?= |$)/D/
+  - xform/(\S)en(?= |$)/$1F/
+  - xform/(\S)eng(?= |$)/$1G/
+  - xform/(\S)ang(?= |$)/$1H/
+  - xform/ian(?= |$)/M/
+  - xform/(\S)an(?= |$)/$1J/
+  - xform/iao(?= |$)/C/
+  - xform/(\S)ao(?= |$)/$1K/
+  - xform/(\S)ai(?= |$)/$1L/
+  - xform/(\S)ei(?= |$)/$1Z/
+  - xform/ie(?= |$)/X/
+  - xform/ui(?= |$)/V/
+  - xform/(\S)ou(?= |$)/$1B/
+  - xform/in(?= |$)/N/
+  - xlit/QWRTYUIOPSDFGHMJCKLZXVBN/qwrtyuiopsdfghmjcklzxvbn/
+  - xform/ //
+  dictionary: lrime_hare_mandarin
+  prism: lrime_hare_polyglot
+  enable_user_dict: false
+  enable_sentence: false
+  enable_completion: false
+  preedit_format: {}

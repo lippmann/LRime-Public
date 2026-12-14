@@ -1,4 +1,6 @@
-local es_lexicon = require("lrime_es_lexicon")
+local jyut_hint = require("lrime_jyut_hint")
+local has_es, es_lexicon = pcall(require, "lrime_es_lexicon")
+if not has_es then es_lexicon = {} end
 -- Parallel candidate streams. A tone key changes this query, not the schema.
 local M = {}
 local canton_tone = "[!@#$%%^]"
@@ -9,6 +11,7 @@ local function component(env, ns)
   return Component.Translator(env.engine, "", ns)
 end
 function M.init(env)
+  jyut_hint.init(env)
   env.natural = component(env, "script_translator@translator")
   env.neighbor_natural = component(env, "script_translator@neighbor_natural")
   env.natural_tone = component(env, "script_translator@natural_tone")
@@ -92,11 +95,11 @@ local function corrections(input, seg, env, toned, seen, limit)
   for i = 1, math.min(limit, #options) do
     local row = options[i]
     seen[row.key] = true
-    yield(Candidate("lrime_neighbor", seg.start, seg._end, row.text, ""))
+    yield(Candidate("lrime_neighbor", seg.start, seg._end, row.text, jyut_hint.comment(env,row.text)))
   end
 end
 
-local function interleave(components, input, seg, japanese, strict, raw_by_stream, add_corrections, hide_comments)
+local function interleave(env, components, input, seg, japanese, strict, raw_by_stream, add_corrections, hide_comments)
   local rows, first, seen = {}, {}, {}
   local es_words = japanese and es_lexicon[input]
   local es_slot = 0
@@ -121,9 +124,9 @@ local function interleave(components, input, seg, japanese, strict, raw_by_strea
     local key = c._end .. "\0" .. c.text .. (japanese == i and "\0jp" or "")
     if japanese == i then
       c = ShadowCandidate(c, "lrime_japanese", c.text, c.comment)
-    elseif hide_comments and hide_comments[i] and c.comment ~= "" then
-      -- Keep candidate identity and learning; suppress only its display comment.
-      c.comment = ""
+    elseif hide_comments and hide_comments[i] then
+      -- Annotate the original Chinese candidate; preserve phrase identity and learning.
+      c.comment = jyut_hint.comment(env, c.text)
     end
     if not seen[key] then
       seen[key] = true
@@ -182,13 +185,13 @@ function M.func(input, seg, env)
     for c in iterator(env.cantonese, input, seg) do yield(c) end
   elseif input:find(canton_tone) then
     local natural_input = input:gsub("[!@#$]", shared_tones)
-    interleave({ env.natural_tone, env.cantonese }, input, seg, nil, true,
+    interleave(env, { env.natural_tone, env.cantonese }, input, seg, nil, true,
       {natural_input, input},
       function(seen) corrections(input, seg, env, true, seen, 3) end, { [1] = true })
   elseif input:find(mandarin_tone) then
-    interleave({ env.natural_tone }, input, seg, nil, true, nil, nil, { [1] = true })
+    interleave(env, { env.natural_tone }, input, seg, nil, true, nil, nil, { [1] = true })
   else
-    interleave({ env.natural, env.cantonese, env.english, env.japanese }, input, seg, 4, nil, nil,
+    interleave(env, { env.natural, env.cantonese, env.english, env.japanese }, input, seg, 4, nil, nil,
       function(seen) corrections(input, seg, env, false, seen, 3) end, { [1] = true })
   end
 end
