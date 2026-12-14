@@ -1,0 +1,9 @@
+schema:
+  schema_id: lrime_public_english_index
+  name: LRime Public English Index
+  version: '2.1.0'
+speller:
+  alphabet: abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+translator:
+  dictionary: lrime_public_english
+  prism: lrime_public_english_index

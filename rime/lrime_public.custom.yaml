@@ -1,0 +1,9 @@
+patch:
+  'menu/page_size': 5
+  'natural_tone/enable_user_dict': true
+  'jyut/enable_user_dict': true
+  'jyut/user_dict': lrime_public_jyut
+  'key_binder/bindings':
+    - {when: has_menu, accept: Tab, send: Down}
+    - {when: has_menu, accept: comma, send: Page_Up}
+    - {when: has_menu, accept: period, send: Page_Down}

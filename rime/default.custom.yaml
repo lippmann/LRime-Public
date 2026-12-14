@@ -1,0 +1,6 @@
+patch:
+  schema_list:
+    - {schema: lrime_public}
+    - {schema: kagiroi}
+    - {schema: jyut6ping3}
+  menu/page_size: 5
